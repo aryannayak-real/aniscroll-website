@@ -1,12 +1,12 @@
 {
   "name": "AniScroll",
   "short_name": "AniScroll",
-  "description": "Manga, anime, novels, dictionaries, and language learning in one Android app.",
+  "description": "Manga, anime, and novels in one Android library, with a dictionary, OCR, and Anki mining built in.",
   "start_url": "/aniscroll-website/",
   "scope": "/aniscroll-website/",
   "display": "standalone",
-  "background_color": "#07070a",
-  "theme_color": "#07070a",
+  "background_color": "#0c0b0a",
+  "theme_color": "#0c0b0a",
   "icons": [
     {
       "src": "/aniscroll-website/icon-192.png",

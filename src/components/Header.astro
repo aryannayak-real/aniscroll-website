@@ -3,9 +3,10 @@ import Icon from './Icon.astro';
 import { site, url } from '../lib/site';
 
 const nav = [
-  { label: 'Features', href: `${url('')}#features` },
-  { label: 'Dictionary', href: `${url('')}#dictionary` },
-  { label: 'Screenshots', href: `${url('')}#screenshots` },
+  { label: 'Read', href: `${url('')}#read` },
+  { label: 'Watch', href: `${url('')}#watch` },
+  { label: 'Dictionary', href: `${url('')}#lookup` },
+  { label: 'Download', href: `${url('')}#download` },
   { label: 'FAQ', href: `${url('')}#faq` },
 ];
 ---
@@ -13,7 +14,7 @@ const nav = [
 <header class="site-header" data-header>
   <div class="container header-inner">
     <a class="brand" href={url('')} aria-label="AniScroll home">
-      <img src={url('icon-512.png')} width="36" height="36" alt="" />
+      <img src={url('icon-96.png')} width="30" height="30" alt="" />
       <span>AniScroll</span>
     </a>
 
@@ -23,21 +24,22 @@ const nav = [
 
     <div class="header-actions">
       <a
-        class="icon-link"
+        class="header-github"
         href={site.repo}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="AniScroll on GitHub"
       >
-        <Icon name="github" size={19} />
+        <Icon name="github" size={17} />
+        <span>GitHub</span>
       </a>
       <a
-        class="btn btn-primary btn-small header-download"
+        class="btn btn-primary btn-small"
         href={site.latestRelease}
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Icon name="download" size={17} />
+        <Icon name="download" size={16} />
         Download
       </a>
       <button
@@ -48,15 +50,16 @@ const nav = [
         aria-controls="mobile-navigation"
         aria-label="Open menu"
       >
-        <span class="menu-icon-open"><Icon name="menu" size={22} /></span>
-        <span class="menu-icon-close"><Icon name="x" size={22} /></span>
+        <span class="menu-icon-open"><Icon name="menu" size={21} /></span>
+        <span class="menu-icon-close"><Icon name="x" size={21} /></span>
       </button>
     </div>
   </div>
 
   <nav class="mobile-nav" id="mobile-navigation" data-mobile-nav aria-label="Mobile navigation" hidden>
-    <div class="mobile-nav-inner">
+    <div class="container mobile-nav-inner">
       {nav.map((item) => <a href={item.href} data-nav-link>{item.label}</a>)}
+      <a href={`${url('')}#community`} data-nav-link>Open source</a>
       <a
         class="btn btn-primary mobile-download"
         href={site.latestRelease}
@@ -64,12 +67,13 @@ const nav = [
         rel="noopener noreferrer"
         data-nav-link
       >
-        <Icon name="download" size={18} />
-        Download latest APK
+        <Icon name="download" size={17} />
+        Download for Android
       </a>
       <a class="mobile-github" href={site.repo} target="_blank" rel="noopener noreferrer" data-nav-link>
-        <Icon name="github" size={18} />
-        View source on GitHub
+        <Icon name="github" size={17} />
+        Source on GitHub
+        <Icon name="arrow-up-right" size={15} />
       </a>
     </div>
   </nav>
@@ -81,17 +85,13 @@ const nav = [
   const mobileNav = document.querySelector('[data-mobile-nav]');
   const navLinks = document.querySelectorAll('[data-nav-link]');
 
-  const setMenu = (open) => {
+  const setMenu = (open: boolean) => {
     if (!toggle || !mobileNav) return;
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     mobileNav.hidden = !open;
     header?.classList.toggle('menu-is-open', open);
     document.body.classList.toggle('menu-open', open);
-  };
-
-  const updateHeader = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 12);
   };
 
   toggle?.addEventListener('click', () => {
@@ -105,9 +105,6 @@ const nav = [
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) setMenu(false);
+    if (window.innerWidth > 880) setMenu(false);
   });
-
-  window.addEventListener('scroll', updateHeader, { passive: true });
-  updateHeader();
 </script>

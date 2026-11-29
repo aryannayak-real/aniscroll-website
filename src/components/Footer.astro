@@ -8,16 +8,18 @@ const columns = [
   {
     title: 'App',
     links: [
-      { label: 'Features', href: `${url('')}#features` },
-      { label: 'Dictionary', href: `${url('')}#dictionary` },
+      { label: 'Read', href: `${url('')}#read` },
+      { label: 'Watch', href: `${url('')}#watch` },
+      { label: 'Dictionary', href: `${url('')}#lookup` },
       { label: 'Download', href: `${url('')}#download` },
-      { label: 'All releases', href: site.releases, external: true },
+      { label: 'FAQ', href: `${url('')}#faq` },
     ],
   },
   {
     title: 'Community',
     links: [
       { label: 'GitHub', href: site.repo, external: true },
+      { label: 'Releases', href: site.releases, external: true },
       { label: 'Report an issue', href: site.issues, external: true },
       { label: 'Discord', href: site.discord, external: true },
     ],
@@ -25,9 +27,10 @@ const columns = [
   {
     title: 'Project',
     links: [
+      { label: 'Open source', href: `${url('')}#community` },
       { label: 'Privacy', href: url('privacy/') },
       { label: 'License', href: site.license, external: true },
-      { label: 'Website source', href: 'https://github.com/aryannayak-real/aniscroll-website', external: true },
+      { label: 'Website source', href: site.websiteRepo, external: true },
     ],
   },
 ];
@@ -38,16 +41,19 @@ const columns = [
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand" href={url('')} aria-label="AniScroll home">
-          <img src={url('icon-512.png')} width="40" height="40" alt="" />
+          <img src={url('icon-96.png')} width="32" height="32" alt="" />
           <span>AniScroll</span>
         </a>
-        <p>Manga, anime, novels, and language learning in one immersive Android app.</p>
+        <p class="footer-line">
+          Manga, anime, and novels in one library. Dictionary, OCR, and Anki built into the reading
+          flow.
+        </p>
         <div class="footer-social">
           <a href={site.repo} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <Icon name="github" size={19} />
+            <Icon name="github" size={18} />
           </a>
           <a href={site.discord} target="_blank" rel="noopener noreferrer" aria-label="Discord">
-            <Icon name="discord" size={19} />
+            <Icon name="discord" size={18} />
           </a>
         </div>
       </div>
@@ -55,7 +61,7 @@ const columns = [
       <div class="footer-links">
         {columns.map((column) => (
           <div>
-            <h3>{column.title}</h3>
+            <h2>{column.title}</h2>
             <ul>
               {column.links.map((link) => (
                 <li>
@@ -75,14 +81,13 @@ const columns = [
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} AniScroll. Free and open source.</p>
-      <p>
-        Built with Astro · Hosted on GitHub Pages · Made for readers and language learners.
-      </p>
+      <p>© {year} AniScroll. Free software under the GNU GPL.</p>
+      <p>Static site, built with Astro. Hosted on GitHub Pages.</p>
     </div>
     <p class="footer-credit">
       AniScroll builds on the work of Mihon, Chimahon, Komikku, Yomitan, and Hoshidicts. It is an
-      independent project and is not affiliated with those upstream projects.
+      independent project and is not affiliated with those upstream projects. AniScroll does not
+      host or bundle media; content comes from sources and services you choose to use.
     </p>
   </div>
 </footer>

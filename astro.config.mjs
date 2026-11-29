@@ -9,4 +9,12 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  vite: {
+    // Keep media queries in their authored max-width form. The default
+    // minifier rewrites them to range syntax, which older Android WebViews
+    // ignore — breaking every responsive layout.
+    build: {
+      cssMinify: false,
+    },
+  },
 });
