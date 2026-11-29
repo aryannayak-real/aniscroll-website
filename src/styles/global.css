@@ -822,9 +822,25 @@ p {
 
 .extend-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-  gap: clamp(44px, 7vw, 96px);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 0.62fr) minmax(0, 1.05fr);
+  gap: clamp(36px, 5vw, 72px);
   align-items: start;
+}
+
+.extend-figure {
+  max-width: 270px;
+  margin: 0;
+}
+
+.extend-figure .device {
+  width: 100%;
+}
+
+.extend-figure figcaption {
+  margin-top: 11px;
+  color: var(--faint);
+  font-size: 0.72rem;
+  line-height: 1.5;
 }
 
 .ledger {
@@ -1516,8 +1532,14 @@ p {
     max-width: 100%;
   }
 
-  .extend-grid .ledger {
+  .extend-grid .extend-figure {
     order: 2;
+    max-width: 280px;
+    margin-inline: auto;
+  }
+
+  .extend-grid .ledger {
+    order: 3;
   }
 
   .download-head {
