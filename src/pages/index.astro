@@ -210,13 +210,13 @@ const community = [
 
       <div class="container">
         <ul class="capability-bar" aria-label="What is inside AniScroll">
-          <li>Manga</li>
-          <li>Anime</li>
-          <li>Novels</li>
-          <li>Dictionary</li>
-          <li>OCR</li>
-          <li>Anki</li>
-          <li>Extensions</li>
+          <li><a href="#read">Manga</a></li>
+          <li><a href="#watch">Anime</a></li>
+          <li><a href="#read">Novels</a></li>
+          <li><a href="#lookup">Dictionary</a></li>
+          <li><a href="#lookup">OCR</a></li>
+          <li><a href="#mining">Anki</a></li>
+          <li><a href="#extend">Extensions</a></li>
         </ul>
       </div>
     </section>
@@ -574,8 +574,8 @@ const community = [
               </div>
             </dl>
             <p class="checksum-help">
-              Checksums come from GitHub’s release metadata. Verify a download with
-              <code>sha256sum {site.fallbackApk.name}</code>.
+              Checksums come from GitHub release metadata. Verify a download with:
+              <code data-checksum-command>sha256sum AniScroll-1.2.0.apk</code>.
             </p>
           </div>
 
@@ -639,7 +639,7 @@ const community = [
       <div class="container community-grid">
         <div class="community-head">
           <p class="eyebrow">Open source</p>
-          <h2>Built in the open, with the receipts.</h2>
+          <h2>Built in the open, fully verifiable.</h2>
           <p>
             AniScroll is GPL-3.0 software written in Kotlin with Jetpack Compose. The source,
             release history, and issue tracker are public — and the website is open too.
@@ -704,6 +704,7 @@ const community = [
     const dateNode = document.querySelector('[data-release-date]');
     const sizeNode = document.querySelector('[data-release-size]');
     const checksumNode = document.querySelector('[data-release-checksum]');
+    const checksumCommand = document.querySelector('[data-checksum-command]');
     const downloadNode = document.querySelector('[data-download-link]');
     const assetBody = document.querySelector('[data-asset-body]');
 
@@ -749,6 +750,10 @@ const community = [
 
           if (downloadNode instanceof HTMLAnchorElement) {
             downloadNode.href = universal.browser_download_url;
+          }
+
+          if (checksumCommand) {
+            checksumCommand.textContent = `sha256sum ${universal.name}`;
           }
         }
 

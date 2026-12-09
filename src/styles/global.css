@@ -560,6 +560,19 @@ p {
   background: var(--faint);
 }
 
+.capability-bar a {
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+.capability-bar a:hover,
+.capability-bar a:focus-visible {
+  color: var(--paper);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 4px;
+}
+
 /* Section frame */
 
 .section {
@@ -984,6 +997,13 @@ p {
   font-family: var(--mono);
   font-size: 0.68rem;
   color: var(--muted);
+}
+
+.download-aside {
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--bg);
 }
 
 .download-aside h3 {
